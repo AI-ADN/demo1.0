@@ -1,5 +1,61 @@
 # STATE.md
 
+## 2026-10-21 (home services feedback)
+
+### Completed
+- Restored sticky stacking service cards. Cover progress is measured per card (from a sentinel where the next
+  card starts), so the active card is never dimmed early. Hero rail anchors land each card at its pinned position.
+- All cards text left / demo right; flow demo vertical and compacted (tool + result on one line).
+- Ecommerce demo gains a "Pago" step: processing payment, then order confirmed with receipt note.
+- AI demo back to the appointment booking conversation (time chips, booked-appointment card), ES / EN.
+
+### Verified
+- `npm run build` passes. Browser at 1440×900, 1280×760 (stacked; no card or demo overflow, anchors land
+  correctly) and 390px (plain list, no horizontal overflow). Ecommerce sequence order checked in the DOM.
+
+### Not verified
+- Stacking on real Safari / trackpad momentum scrolling.
+
+## 2026-10-21 (services, routes and demos)
+
+### Completed
+- New hero copy, services intro and four-service structure (web, integrations, ecommerce, ai) in ES / EN.
+- Services section: flowing cards (no sticky stacking), 4 points each, demo, descriptive link to the service page.
+- Four service pages (`ServicePage.tsx` + `ServiceFeature.tsx`, copy in `servicePages.ts`) and a 404 page.
+- Demos rebuilt: `FlowDemo` (request flow, replaces the hub diagram), `WebDemo`, `EcommerceDemo`, `AiDemo`, all
+  driven by the one-pass `useSequence` with pause / replay.
+- "Cómo trabajamos" expanded to six stages with the support-scope note.
+- Client-side router, per-route metadata, and static HTML per route at build time.
+
+### Verified
+- `npm run build` (tsc + vite) passes.
+- Browser (production preview), desktop 1350px and mobile 390px: all four service pages, home and 404.
+- No horizontal overflow on any route in ES or EN at 390px; exactly one H1 per page.
+- Card link → service page lands at top with new title; back restores scroll; breadcrumb `/#servicios` lands
+  below the fixed header; language toggle updates title, H1, description and `lang`.
+- Reduced motion: demos show their final state without controls.
+- FAQ `details` open; no console errors during navigation.
+
+### Fixed during QA
+- Ecommerce demo widened; product tiles shortened so cards no longer clip.
+- Flow demo request detail no longer truncates on narrow containers.
+- Tightened section spacing on service pages; step titles use `text-pretty`.
+
+### Not verified
+- Keyboard focus by real Tab presses (the embedded browser did not route keys to the page). The global
+  `:focus-visible` outline exists; check manually.
+- Real devices and Safari.
+
+### Issues
+- JS bundle ~585 KB (173 KB gzip) triggers Vite's size warning; consider lazy-loading service pages or demos.
+- Vite warns that `configLoader: 'native'` will require explicit extensions for the `src/` imports used by
+  `vite.config.ts`; harmless today.
+- `HeroVideo.tsx` is still unused; its i18n labels were restored so it compiles.
+
+### Next
+- Owner review of copy and scope (see PROJECT.md open questions).
+- Configure contact channels when available; add sitemap / canonical once the domain exists.
+
 ## 2026-10-06 (globe)
 
 ### Completed

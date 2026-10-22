@@ -5,7 +5,7 @@ export const SERVICE_ICONS: Record<ServiceId, Icon> = {
   web: AppWindow,
   integrations: Plug,
   ecommerce: Handbag,
-  chatbots: ChatCircle,
+  ai: ChatCircle,
 };
 
 export const serviceAnchor = (id: ServiceId) => `servicio-${id}`;

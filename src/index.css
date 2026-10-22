@@ -18,6 +18,8 @@
   --color-tone-600: #555555;
   --color-tone-700: #3a3a3a;
   --color-signal: #1f1f1f;
+  /* The only accent: progress and completed states. Use as text on dark or as a fill behind dark text. */
+  --color-accent: #9fe3c9;
 
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
 }
@@ -25,6 +27,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: var(--color-ink-950);

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { CircleNotch, CheckCircle, WarningCircle } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
+import type { ServiceId } from "../i18n/content";
 import { ContactNotConfiguredError, submitContact } from "../services/contact";
 import { track } from "../utils/analytics";
 
@@ -13,7 +14,7 @@ const MIN_MESSAGE_LENGTH = 10;
 const inputClass =
   "mt-2 block w-full rounded-xl border bg-white/5 px-4 py-3 text-[16px] text-white placeholder:text-white/35 transition-colors focus:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone-300/70 focus-visible:outline-none";
 
-export function ContactForm() {
+export function ContactForm({ preselect }: { preselect?: ServiceId }) {
   const { t, lang } = useLanguage();
   const copy = t.contact.form;
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -133,9 +134,15 @@ export function ContactForm() {
         <div className="mt-3 flex flex-wrap gap-2">
           {t.services.items.map((service) => (
             <label key={service.id} className="cursor-pointer">
-              <input type="checkbox" name="services" value={service.id} className="peer sr-only" />
+              <input
+                type="checkbox"
+                name="services"
+                value={service.id}
+                defaultChecked={service.id === preselect}
+                className="peer sr-only"
+              />
               <span className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-4 text-sm text-white/75 transition-colors peer-checked:border-tone-300 peer-checked:bg-tone-300 peer-checked:text-ink-950 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-tone-300 hover:border-white/35">
-                {service.title}
+                {service.short}
               </span>
             </label>
           ))}

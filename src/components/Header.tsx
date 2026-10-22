@@ -2,7 +2,9 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion
 import { useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { business } from "../config/business";
+import { contactHref, matchRoute } from "../config/routes";
 import { track } from "../utils/analytics";
+import { Link, usePathname } from "../router";
 import { Logo } from "./Logo";
 import { LanguageToggle } from "./LanguageToggle";
 
@@ -13,12 +15,13 @@ export function Header() {
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
+  const contact = contactHref(matchRoute(usePathname()));
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > SCROLLED_AT_PX));
 
   const links = [
-    { href: "#servicios", label: t.nav.services },
-    { href: "#nosotros", label: t.nav.about },
+    { href: "/#servicios", label: t.nav.services },
+    { href: "/#nosotros", label: t.nav.about },
   ];
 
   return (
@@ -30,32 +33,32 @@ export function Header() {
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/90 to-transparent transition-opacity duration-500 ${scrolled ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none absolute inset-0 border-b border-white/[0.06] bg-ink-950/80 backdrop-blur-md transition-opacity duration-300 ${scrolled ? "opacity-100" : "opacity-0"}`}
       />
-      <div className="relative mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="inline-flex min-h-11 items-center gap-3 text-white" aria-label={business.name}>
+      <div className="relative mx-auto flex h-[4.5rem] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-3 text-white" aria-label={`${business.name}, ${t.nav.home}`}>
           <Logo animate />
-        </a>
+        </Link>
 
         <div className="flex items-center gap-1 sm:gap-3">
           <LanguageToggle />
           <nav aria-label={t.nav.label} className="glass flex items-center gap-0.5 rounded-full p-1">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
-                className="hidden min-h-9 items-center rounded-full px-4 text-[13px] text-white/75 transition-colors hover:bg-white/10 hover:text-white sm:inline-flex"
+                className="hidden min-h-9 items-center rounded-full px-4 text-[13px] text-white/80 transition-colors hover:bg-white/10 hover:text-white sm:inline-flex"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#contacto"
+            <Link
+              href={contact}
               onClick={() => track("contact_click", { location: "header" })}
               className="inline-flex min-h-9 items-center rounded-full bg-gradient-to-b from-white/90 to-white/65 px-4 text-[13px] font-medium text-ink-950 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] transition-[filter] hover:brightness-110"
             >
               {t.nav.contact}
-            </a>
+            </Link>
           </nav>
         </div>
       </div>
