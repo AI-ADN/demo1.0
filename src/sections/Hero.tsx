@@ -73,7 +73,7 @@ export function Hero() {
             </motion.p>
             <h1
               id="hero-title"
-              className="mt-6 text-[clamp(2.55rem,min(7.2vw,10svh),5.6rem)] leading-[1.02] font-medium tracking-[-0.04em] text-white drop-shadow-[0_2px_24px_rgb(0_0_0/0.65)]"
+              className="mt-6 text-[clamp(2.55rem,min(6.6vw,9svh),5rem)] leading-[1.02] font-medium tracking-[-0.04em] text-white drop-shadow-[0_2px_24px_rgb(0_0_0/0.65)]"
             >
               <BlurText text={lineOne} immediate delay={0.25} className="sm:block" />{" "}
               <BlurText text={lineTwo} immediate delay={0.45} className="sm:block" />
@@ -113,15 +113,15 @@ export function Hero() {
                 />
               )}
             </div>
-            <ul className="grid grid-cols-2 gap-x-2 gap-y-1 md:grid-cols-4 md:gap-x-0">
+            <ul className="grid grid-cols-2 gap-x-2 gap-y-1 md:grid-cols-5 md:gap-x-0">
               {t.services.items.map((service, index) => {
                 const Icon = SERVICE_ICONS[service.id];
                 return (
-                  <motion.li key={service.id} {...enter(1.5 + index * 0.1, 12)} className="relative md:pt-3">
+                  <motion.li key={service.id} {...enter(1.5 + index * 0.1, 12)} className="relative last:col-span-2 md:pt-3 md:last:col-span-1">
                     <a
                       href={`#${serviceAnchor(service.id)}`}
                       onClick={() => track("service_viewed", { service: service.id, location: "hero_bar" })}
-                      className="group flex min-h-14 items-center justify-between gap-3 rounded-xl px-3 py-2 text-white/80 transition-colors hover:bg-white/5 hover:text-white"
+                      className="group flex min-h-14 items-center justify-between gap-1 rounded-xl px-1 lg:px-3 py-2 text-white/80 transition-colors hover:bg-white/5 hover:text-white"
                     >
                       <span className="flex items-center gap-3">
                         <motion.span
@@ -144,7 +144,7 @@ export function Hero() {
                           <span className="text-[14px] leading-tight sm:text-[15px]">{service.short}</span>
                         </span>
                       </span>
-                      <ArrowRight size={14} aria-hidden="true" className="hidden text-white/50 transition-transform group-hover:translate-x-1 group-hover:text-white sm:block" />
+                      <ArrowRight size={14} aria-hidden="true" className="hidden text-white/50 transition-transform group-hover:translate-x-1 group-hover:text-white lg:block" />
                     </a>
                   </motion.li>
                 );

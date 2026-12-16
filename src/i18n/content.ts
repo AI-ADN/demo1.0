@@ -1,6 +1,6 @@
 export type Language = "es" | "en";
 
-export type ServiceId = "web" | "integrations" | "ecommerce" | "ai";
+export type ServiceId = "web" | "integrations" | "ecommerce" | "ai" | "software";
 
 export interface ServiceContent {
   id: ServiceId;
@@ -48,6 +48,7 @@ export interface Content {
     pause: string;
     play: string;
     replay: string;
+    software: { label: string; description: string; stages: [string, string, string, string] };
     web: {
       label: string;
       description: string;
@@ -154,11 +155,11 @@ const servicesEs: ServiceContent[] = [
     name: "Diseño y desarrollo web",
     short: "Diseño web",
     role: "Presencia",
-    headline: "Un diseño a tu medida y necesidades",
+    headline: "Convierte visitas en ventas.",
     description:
       "Creamos landing pages y sitios web que explican lo que haces, reflejan tu marca y facilitan que tus visitantes den el siguiente paso.",
     points: [
-      "Estrategia y estructura del contenido.",
+      "Catálogos y cotizaciones.",
       "Diseño a la medida y experiencia de usuario.",
       "Desarrollo adaptable a diferentes dispositivos.",
       "Bases técnicas para SEO y medición.",
@@ -171,7 +172,7 @@ const servicesEs: ServiceContent[] = [
     name: "Integraciones y automatización",
     short: "Automatización",
     role: "Operación",
-    headline: "Menos tareas manuales. Más continuidad en tu operación.",
+    headline: "Menos tareas manuales. Más tiempo para tí.",
     description:
       "Conectamos tus herramientas y diseñamos flujos para organizar solicitudes, actualizar información y dar seguimiento a tus procesos.",
     points: [
@@ -188,7 +189,7 @@ const servicesEs: ServiceContent[] = [
     name: "E-commerce",
     short: "E-commerce",
     role: "Ventas",
-    headline: "Tu tienda, lista para una nueva etapa.",
+    headline: "Vende en línea y gestiona cada pedido.",
     description:
       "Diseñamos, implementamos y mejoramos tiendas en Shopify que combinan la identidad de tu marca con una experiencia de compra clara y una administración práctica.",
     points: [
@@ -205,7 +206,7 @@ const servicesEs: ServiceContent[] = [
     name: "Inteligencia artificial para tu negocio",
     short: "Inteligencia artificial",
     role: "Atención",
-    headline: "Atención y procesos más ágiles con IA.",
+    headline: "Responde preguntas y agenda citas con IA.",
     description: "Asistentes con IA que responden preguntas frecuentes, califican prospectos y agendan citas por ti.",
     points: [
       "Asistentes de atención y preguntas frecuentes.",
@@ -215,6 +216,18 @@ const servicesEs: ServiceContent[] = [
     ],
     link: "Conoce la IA para tu negocio",
   },
+  {
+    id: "software", name: "Software a medida", short: "Software", role: "Gestión",
+    headline: "Software que se adapta a tu forma de trabajar.",
+    description: "Creamos software a la medida de tu negocio. Partimos de cómo trabaja tu equipo y diseñamos cada función para resolver una necesidad concreta.",
+    points: [
+      "Aplicaciones internas para gestionar tu operación.",
+      "Portales donde tus clientes consultan pedidos y documentos.",
+      "Paneles con los indicadores que usa tu equipo.",
+      "Integraciones con las herramientas que ya utilizas.",
+    ],
+    link: "Explora el software a medida",
+  },
 ];
 
 const servicesEn: ServiceContent[] = [
@@ -223,11 +236,11 @@ const servicesEn: ServiceContent[] = [
     name: "Web design & development",
     short: "Web design",
     role: "Presence",
-    headline: "A design tailored to you and your needs",
+    headline: "Turn visits into sales.",
     description:
       "We build landing pages and websites that explain what you do, reflect your brand and make it easy for visitors to take the next step.",
     points: [
-      "Content strategy and structure.",
+      "Catalogs and quotes.",
       "Custom design and user experience.",
       "Responsive development for every device.",
       "Technical foundations for SEO and analytics.",
@@ -240,7 +253,7 @@ const servicesEn: ServiceContent[] = [
     name: "Integrations & automation",
     short: "Automation",
     role: "Operations",
-    headline: "Fewer manual tasks. More continuity in your operations.",
+    headline: "Less manual work. More time for you.",
     description:
       "We connect your tools and design workflows that organize requests, keep information up to date and follow through on your processes.",
     points: [
@@ -257,7 +270,7 @@ const servicesEn: ServiceContent[] = [
     name: "E-commerce",
     short: "E-commerce",
     role: "Sales",
-    headline: "Your store, ready for its next stage.",
+    headline: "Sell online and manage every order.",
     description:
       "We design, build and improve Shopify stores that pair your brand identity with a clear shopping experience and practical day-to-day management.",
     points: [
@@ -274,7 +287,7 @@ const servicesEn: ServiceContent[] = [
     name: "AI for your business",
     short: "Artificial intelligence",
     role: "Support",
-    headline: "Faster support and processes with AI.",
+    headline: "Answer questions and book appointments with AI.",
     description: "AI assistants that answer common questions, qualify leads and book appointments for you.",
     points: [
       "Support and FAQ assistants.",
@@ -284,14 +297,26 @@ const servicesEn: ServiceContent[] = [
     ],
     link: "Explore AI for your business",
   },
+  {
+    id: "software", name: "Custom software", short: "Software", role: "Management",
+    headline: "Software that fits the way you work.",
+    description: "We build custom software around your business. We start with your team’s daily routine and design each feature to solve a specific problem.",
+    points: [
+      "Internal apps for daily operations.",
+      "Customer portals for orders and documents.",
+      "Dashboards with the metrics your team uses.",
+      "Integrations with the tools you already use.",
+    ],
+    link: "Explore custom software",
+  },
 ];
 
 export const content: Record<Language, Content> = {
   es: {
     meta: {
-      title: "Lumen | Diseño web, tiendas Shopify, automatización e IA",
+      title: "Desarrollo web, software a medida y automatización con IA | Lumen",
       description:
-        "Diseñamos sitios web, creamos tiendas en Shopify y conectamos tus procesos con automatización e inteligencia artificial.",
+        "Creamos páginas web interactivas, tiendas en línea y software a medida. Conectamos tus herramientas para automatizar pedidos, inventarios y atención al cliente.",
     },
     notFound: {
       meta: { title: "Página no encontrada | Lumen", description: "La página que buscas no existe." },
@@ -303,10 +328,10 @@ export const content: Record<Language, Content> = {
     nav: { services: "Servicios", about: "Nosotros", contact: "Contacto", label: "Principal", home: "Inicio" },
     languageToggle: { label: "Idioma", switchTo: "Switch to English" },
     hero: {
-      brandLine: "Tu visión. Una experiencia extraordinaria.",
-      title: ["Tu negocio, conectado", "de principio a fin."],
+      brandLine: "Desarrollo de software y automatización con IA",
+      title: ["Digitalizamos tu negocio.", "Simplificamos tu operación."],
       description:
-        "Diseñamos sitios web, creamos tiendas en Shopify y conectamos tus procesos con automatización e inteligencia artificial. Desde tu primera presencia digital hasta una operación más integrada.",
+        "Creamos páginas web interactivas, tiendas en línea y software a medida. Conectamos tus herramientas para automatizar pedidos, inventarios y atención al cliente.",
       primaryCta: "Hablemos de tu proyecto",
       secondaryCta: "Explorar servicios",
       servicesNav: "Servicios",
@@ -318,14 +343,19 @@ export const content: Record<Language, Content> = {
       },
     },
     services: {
-      title: "Todo lo que tu negocio necesita para crecer en línea",
-      intro: "Nos especializamos en diseño, desarrollo y automatización según tus objetivos.",
+      title: "¿Qué quieres mejorar en tu negocio?",
+      intro: "Elige un objetivo para ver cómo lo resolveríamos.",
       items: servicesEs,
     },
     demo: {
       pause: "Pausar animación",
       play: "Reanudar animación",
       replay: "Repetir animación",
+      software: {
+        label: "De la idea a la entrega",
+        description: "Nos platicas tu idea o problema, proponemos soluciones, revisamos el progreso y entregamos el software.",
+        stages: ["Nos platicas tu idea o problema", "Proponemos soluciones", "Revisamos progreso", "Entregamos"],
+      },
       web: {
         label: "Ejemplo ilustrativo",
         description:
@@ -458,9 +488,9 @@ export const content: Record<Language, Content> = {
   },
   en: {
     meta: {
-      title: "Lumen | Web design, Shopify stores, automation and AI",
+      title: "Web development, custom software and AI automation | Lumen",
       description:
-        "We design websites, build Shopify stores and connect your processes with automation and artificial intelligence.",
+        "We build interactive websites, online stores and custom software. We connect your tools to automate orders, inventory updates and customer support.",
     },
     notFound: {
       meta: { title: "Page not found | Lumen", description: "The page you are looking for does not exist." },
@@ -472,10 +502,10 @@ export const content: Record<Language, Content> = {
     nav: { services: "Services", about: "About", contact: "Contact", label: "Main", home: "Home" },
     languageToggle: { label: "Language", switchTo: "Cambiar a español" },
     hero: {
-      brandLine: "Your vision. An extraordinary experience.",
-      title: ["Your business,", "connected end to end."],
+      brandLine: "Software development and AI automation",
+      title: ["Bring your business online.", "Simplify daily operations."],
       description:
-        "We design websites, build Shopify stores and connect your processes with automation and artificial intelligence. From your first digital presence to a more integrated operation.",
+        "We build interactive websites, online stores and custom software. We connect your tools to automate orders, inventory updates and customer support.",
       primaryCta: "Let's talk about your project",
       secondaryCta: "Explore services",
       servicesNav: "Services",
@@ -487,14 +517,19 @@ export const content: Record<Language, Content> = {
       },
     },
     services: {
-      title: "Everything your business needs to grow online",
-      intro: "We specialize in design, development and automation, shaped around your goals.",
+      title: "What would you like to improve?",
+      intro: "Pick a goal to see how we would approach it.",
       items: servicesEn,
     },
     demo: {
       pause: "Pause animation",
       play: "Resume animation",
       replay: "Replay animation",
+      software: {
+        label: "From idea to delivery",
+        description: "You share your idea or problem, we propose solutions, review progress together and deliver your software.",
+        stages: ["You share your idea or problem", "We propose solutions", "We review progress", "We deliver"],
+      },
       web: {
         label: "Illustrative example",
         description:

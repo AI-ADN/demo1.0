@@ -1,12 +1,13 @@
 import type { ServiceId } from "../i18n/content";
 
-export const SERVICE_ORDER: ServiceId[] = ["web", "integrations", "ecommerce", "ai"];
+export const SERVICE_ORDER: ServiceId[] = ["web", "integrations", "ecommerce", "ai", "software"];
 
-/** Public slugs are the same in both languages; only the content switches. */
+/** English URLs use the same service slugs under /en. */
 export const SERVICE_PATHS: Record<ServiceId, string> = {
   web: "/diseno-web",
   integrations: "/automatizacion",
   ecommerce: "/ecommerce",
+  software: "/software-a-medida",
   ai: "/inteligencia-artificial",
 };
 
@@ -18,8 +19,20 @@ export function contactHref(route: Route): string {
 }
 
 export function matchRoute(pathname: string): Route {
-  const path = pathname.replace(/\/+$/, "") || "/";
+  const path = localPath(pathname).replace(/\/+$/, "") || "/";
   if (path === "/" || path === "/index.html") return { kind: "home" };
   const id = SERVICE_ORDER.find((service) => SERVICE_PATHS[service] === path);
   return id ? { kind: "service", id } : { kind: "notFound" };
+}
+
+export function isEnglish(path: string) {
+  return /^\/en(?:\/|$)/.test(path);
+}
+
+export function directoryPath(path: string) {
+  return path.endsWith("/") ? path : path + "/";
+}
+
+export function localPath(path: string) {
+  return path.replace(/^\/en(?=\/|$)/, "") || "/";
 }

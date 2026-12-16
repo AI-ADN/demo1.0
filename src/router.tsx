@@ -1,4 +1,5 @@
-import { useLayoutEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
+import { directoryPath, isEnglish } from "./config/routes";
+import { createContext, useContext, useLayoutEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
 type Pending = { type: "push"; hash: string } | { type: "pop"; scrollY: number; hash: string };
 
@@ -24,8 +25,16 @@ function subscribe(listener: () => void) {
   };
 }
 
+export const InitialPath = createContext("/");
+
 export function usePathname(): string {
-  return useSyncExternalStore(subscribe, () => location.pathname, () => "/");
+  const initial = useContext(InitialPath);
+  return useSyncExternalStore(subscribe, () => location.pathname, () => initial);
+}
+
+export function replaceLanguagePath(path: string) {
+  history.replaceState(history.state, "", path + location.search + location.hash);
+  emit();
 }
 
 export function navigate(href: string) {
@@ -73,12 +82,17 @@ function isModified(event: MouseEvent) {
 
 /** Plain, crawlable anchor that switches routes without a full reload. */
 export function Link({ href, onClick, target, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  const pathname = usePathname();
+  if (href.startsWith("/") && !href.startsWith("//")) {
+    if (!href.includes("#") && !href.includes("?")) href = directoryPath(href);
+    if (isEnglish(pathname)) href = "/en" + href;
+  }
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
     if (event.defaultPrevented || isModified(event) || (target && target !== "_self")) return;
 
     const url = new URL(href, location.href);
-    if (url.origin !== location.origin) return;
+    if (url.origin !== location.origin || document.querySelector('meta[name="robots"][content="noindex"]')) return;
 
     if (url.pathname === location.pathname) {
       if (url.hash) return;

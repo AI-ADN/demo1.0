@@ -1,5 +1,15 @@
 # STATE.md
 
+## 2026-12-15 (bilingual service and search update)
+
+- Added a goal selector, fifth service, animated project timeline and booking examples and home FAQ.
+- Spanish is the default. English lives under /en/. Language changes keep form state and the current page.
+- npm run build now produces 12 static pages plus 404, structured data, language alternates, OG images and sitemap.
+- Keep placeholder identity and contact configuration pending. Do not treat illustrative demos as client work.
+- Before launch, verify SITE_URL and the live sitemap, finish contact channels and review portfolio material.
+  No deployment, tracking account or Search Console property was configured in this session.
+
+
 ## 2026-10-21 (home services feedback)
 
 ### Completed
@@ -107,3 +117,5 @@
 ### Next
 - Replace placeholder brand and configure contact env vars.
 - Optionally regenerate the video at 720p for launch; add OG image at 1200×630 and a sitemap once the domain exists.
+
+- Lenis smooth wheel and anchor scrolling, native touch and reduced-motion fallback.

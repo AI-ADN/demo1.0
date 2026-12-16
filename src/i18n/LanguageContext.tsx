@@ -1,8 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { content, type Content, type Language } from "./content";
 import { track } from "../utils/analytics";
 
-const STORAGE_KEY = "lang";
+import { replaceLanguagePath, usePathname } from "../router";
+import { directoryPath, isEnglish, localPath } from "../config/routes";
 
 interface LanguageContextValue {
   lang: Language;
@@ -12,26 +13,20 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function initialLanguage(): Language {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === "es" || stored === "en") return stored;
-  return navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>(initialLanguage);
+  const path = usePathname();
+  const lang: Language = isEnglish(path) ? "en" : "es";
   const t = content[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
   }, [lang]);
 
   const toggleLanguage = useCallback(() => {
     const next = lang === "es" ? "en" : "es";
     track("language_changed", { language: next });
-    setLang(next);
-  }, [lang]);
+    replaceLanguagePath((next === "en" ? "/en" : "") + directoryPath(localPath(path)));
+  }, [lang, path]);
 
   const value = useMemo(() => ({ lang, t, toggleLanguage }), [lang, t, toggleLanguage]);
 

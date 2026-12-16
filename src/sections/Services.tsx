@@ -1,3 +1,4 @@
+import { Goals } from "./Guidance";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Check } from "@phosphor-icons/react";
@@ -58,7 +59,7 @@ function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
           aria-labelledby={`${anchor}-title`}
           style={stacked && !isLast ? { scale } : undefined}
           className={`relative grid h-full origin-top gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-ink-900 p-5 shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.85)] sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-12 ${
-            stacked ? "" : "lg:p-10"
+            stacked ? "lg:py-5 xl:py-7" : "lg:p-10"
           }`}
         >
           <div
@@ -89,7 +90,7 @@ function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
             <Link
               href={SERVICE_PATHS[service.id]}
               onClick={() => track("service_viewed", { service: service.id, location: "service_card" })}
-              className="group mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-white/25 px-5 text-[15px] text-white transition-colors hover:border-white hover:bg-white hover:text-ink-950"
+              className="group mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-accent bg-accent/10 px-5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent hover:text-ink-950"
             >
               {service.link}
               <ArrowRight size={15} weight="bold" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
@@ -125,6 +126,7 @@ export function Services() {
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/70">{t.services.intro}</p>
         </div>
 
+        <Goals />
         <div className="mt-14 sm:mt-16">
           {items.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} total={items.length} stacked={stacked} />

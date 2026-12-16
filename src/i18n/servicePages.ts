@@ -1,3 +1,4 @@
+import { softwareEs, softwareEn } from "./software";
 import type { Language, MetaContent, ServiceId, Step } from "./content";
 
 export type FeatureContent =
@@ -76,6 +77,7 @@ export const servicePageLabels: Record<Language, ServicePageLabels> = {
 };
 
 const es: Record<ServiceId, ServicePageContent> = {
+  software: softwareEs,
   web: {
     meta: {
       title: "Diseño y desarrollo web a la medida | Lumen",
@@ -427,6 +429,7 @@ const es: Record<ServiceId, ServicePageContent> = {
 };
 
 const en: Record<ServiceId, ServicePageContent> = {
+  software: softwareEn,
   web: {
     meta: {
       title: "Custom web design & development | Lumen",

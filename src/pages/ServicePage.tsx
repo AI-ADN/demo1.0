@@ -242,7 +242,7 @@ export function ServicePage({ id }: { id: ServiceId }) {
 
       <Section labelledBy="related-title" className="py-12 sm:py-14">
         <SectionTitle id="related-title">{labels.relatedTitle}</SectionTitle>
-        <ul className="mt-8 grid gap-3 md:grid-cols-3">
+        <ul className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {related.map((item) => {
             const RelatedIcon = SERVICE_ICONS[item.id];
             return (

@@ -27,7 +27,8 @@ export function DemoScreen({ label, description, timeline, children, className =
   const pageVisible = usePageVisible();
   const reduceMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
-  const { step, done, restart } = useSequence(timeline, inView && pageVisible && !paused);
+  const playing = inView && pageVisible && !paused;
+  const { step, done, restart } = useSequence(timeline, playing);
 
   const control = done
     ? { label: t.demo.replay, icon: <ArrowCounterClockwise size={16} weight="bold" aria-hidden="true" /> }
@@ -47,6 +48,7 @@ export function DemoScreen({ label, description, timeline, children, className =
   return (
     <figure
       ref={ref}
+      data-playing={playing}
       className={`relative isolate flex w-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-ink-900 ${className}`}
     >
       <div

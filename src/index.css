@@ -99,3 +99,52 @@
 @utility animate-typing {
   animation: typing 1.1s ease-in-out infinite;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      opacity: 0;
+      transition: block-size 300ms ease, opacity 220ms ease, content-visibility 300ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
+    details[open] > p {
+      animation: faq-enter 250ms ease-out;
+    }
+  }
+}
+
+@keyframes faq-enter {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .software-progress {
+    animation: software-progress linear both;
+    animation-play-state: paused;
+  }
+
+  [data-playing="true"] .software-progress {
+    animation-play-state: running;
+  }
+}
+
+@keyframes software-progress {
+  0%, 28% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* Lenis handles interpolation while its animation runs. */
+html.lenis-smooth {
+  scroll-behavior: auto;
+}

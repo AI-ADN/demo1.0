@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 /**
@@ -11,13 +11,26 @@ export function useSequence(durations: readonly number[], playing: boolean) {
   const last = durations.length - 1;
   const [step, setStep] = useState(0);
 
+  const remaining = useRef(durations[0]);
   useEffect(() => {
     if (!playing || reduceMotion || step >= last) return;
-    const timer = window.setTimeout(() => setStep((current) => current + 1), durations[step]);
-    return () => window.clearTimeout(timer);
+    const started = performance.now();
+    let completed = false;
+    const timer = window.setTimeout(() => {
+      completed = true;
+      remaining.current = durations[step + 1];
+      setStep(step + 1);
+    }, remaining.current);
+    return () => {
+      window.clearTimeout(timer);
+      if (!completed) remaining.current = Math.max(0, remaining.current - (performance.now() - started));
+    };
   }, [step, last, playing, reduceMotion, durations]);
 
-  const restart = useCallback(() => setStep(0), []);
+  const restart = useCallback(() => {
+    remaining.current = durations[0];
+    setStep(0);
+  }, [durations]);
   const current = reduceMotion ? last : step;
 
   return { step: current, done: current === last, restart };
