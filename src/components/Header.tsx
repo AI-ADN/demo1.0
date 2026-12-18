@@ -1,5 +1,6 @@
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { useState } from "react";
+import { List, X } from "@phosphor-icons/react";
+import { useRef, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { business } from "../config/business";
 import { contactHref, matchRoute } from "../config/routes";
@@ -11,7 +12,8 @@ import { LanguageToggle } from "./LanguageToggle";
 const SCROLLED_AT_PX = 24;
 
 export function Header() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const menu = useRef<HTMLDetailsElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -60,6 +62,35 @@ export function Header() {
               {t.nav.contact}
             </Link>
           </nav>
+          <details
+            ref={menu}
+            className="group relative sm:hidden"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
+          >
+            <summary aria-label={lang === "es" ? "Menú" : "Menu"} className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 bg-ink-900 [&::-webkit-details-marker]:hidden">
+              <List size={21} className="group-open:hidden" aria-hidden />
+              <X size={21} className="hidden group-open:block" aria-hidden />
+            </summary>
+            <nav aria-label={t.nav.label} className="absolute right-0 top-full mt-2 max-h-[70svh] w-[min(17rem,85vw)] overflow-auto rounded-2xl border border-white/15 bg-ink-900 p-2 shadow-2xl">
+              {[{ href: "/", label: t.nav.home }, ...links,
+                { href: "/#proceso", label: t.about.title },
+                { href: "/#preguntas", label: lang === "es" ? "Preguntas frecuentes" : "FAQs" },
+              ].map(link => (
+                <Link key={link.href} href={link.href} onClick={() => { if (menu.current) menu.current.open = false; }}
+                  className="block rounded-xl px-4 py-3 text-white/90 hover:bg-white/10">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
         </div>
       </div>
     </motion.header>

@@ -1,5 +1,5 @@
 import { Goals } from "./Guidance";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Check } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -10,17 +10,12 @@ import { SERVICE_ICONS, serviceAnchor } from "../config/serviceIcons";
 import { SERVICE_PATHS } from "../config/routes";
 import { Link } from "../router";
 import { track } from "../utils/analytics";
-import { useMediaQuery } from "../hooks/useMediaQuery";
 
 /** How much a card recedes once the next one has slid fully over it. */
 const RECEDE = 0.04;
-/** Stacking needs room for a whole card in the viewport; shorter screens get a regular list. */
-const STACK_QUERY = "(min-width: 1024px) and (min-height: 760px)";
-
-/** Stacked layout, in rem: where the first card pins, how much of each covered card peeks out, and the page's scroll-padding-top. */
-const STACK_TOP = 6;
-const PEEK = 0.75;
-const SCROLL_PADDING = 5.5;
+// Match the global scroll padding. Keep the upper edges visible on roomy screens.
+const STACK_TOP = 5.5;
+const PEEK = 0.7;
 
 interface ServiceCardProps {
   service: ServiceContent;
@@ -32,6 +27,19 @@ interface ServiceCardProps {
 function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
   const Icon = SERVICE_ICONS[service.id];
   const isLast = index === total - 1;
+  const card = useRef<HTMLDivElement>(null);
+
+  // Tall cards scroll through their full content before their bottom edge pins.
+  // Measure the untransformed wrapper so fonts, zoom and demo changes are safe.
+  useEffect(() => {
+    const node = card.current;
+    if (!node || !stacked) return;
+    const observer = new ResizeObserver(([entry]) => {
+      node.style.setProperty("--card-height", entry.contentRect.height + "px");
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [stacked]);
   const anchor = serviceAnchor(service.id);
   /** Sits where the next card begins, so its progress tracks how far that card has slid over this one. */
   const nextRef = useRef<HTMLSpanElement>(null);
@@ -45,22 +53,29 @@ function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
         id={anchor}
         aria-hidden="true"
         className="block"
-        style={stacked ? { scrollMarginTop: `calc(${STACK_TOP - SCROLL_PADDING + index * PEEK}rem)` } : undefined}
+        style={stacked ? { scrollMarginTop: `calc(${index * PEEK}rem)` } : undefined}
       />
       <div
-        className={stacked ? `sticky max-h-[680px] ${isLast ? "" : "mb-[18svh]"}` : isLast ? "" : "mb-6"}
-        style={
-          stacked
-            ? { top: `${STACK_TOP + index * PEEK}rem`, height: `calc(100svh - ${STACK_TOP + (total - 1) * PEEK + 1}rem)` }
-            : undefined
-        }
+        ref={card}
+        className={stacked ? "sticky mb-6 lg:mb-[6svh]" : "mb-6"}
+        style={stacked ? {
+          top: "min(" + (STACK_TOP + index * PEEK) + "rem, calc(100svh - var(--card-height, 0px) - 1rem))",
+        } : undefined}
+        onFocusCapture={(event) => {
+          // Keyboard users may tab back to a card underneath a later one.
+          if (!stacked || !event.target.matches(":focus-visible")) return;
+          const rect = event.target.getBoundingClientRect();
+          const front = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          if (!event.target.contains(front) || rect.top < 80) {
+            document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" });
+            event.target.scrollIntoView({ block: "nearest", behavior: "instant" });
+          }
+        }}
       >
         <motion.article
           aria-labelledby={`${anchor}-title`}
           style={stacked && !isLast ? { scale } : undefined}
-          className={`relative grid h-full origin-top gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-ink-900 p-5 shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.85)] sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-12 ${
-            stacked ? "lg:py-5 xl:py-7" : "lg:p-10"
-          }`}
+          className="relative grid min-w-0 origin-top grid-cols-1 gap-5 overflow-hidden rounded-[28px] border border-white/10 bg-ink-900 p-4 shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.85)] sm:gap-8 sm:p-7 lg:grid-cols-2 lg:items-center lg:gap-10 xl:p-9"
         >
           <div
             aria-hidden="true"
@@ -73,13 +88,13 @@ function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
               </span>
               {service.name}
             </p>
-            <h3 id={`${anchor}-title`} className="mt-5 text-[clamp(1.7rem,3.1vw,2.6rem)] leading-[1.06] font-medium tracking-[-0.03em] text-white">
+            <h3 id={`${anchor}-title`} className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] leading-[1.06] font-medium tracking-[-0.03em] text-white">
               {service.headline}
             </h3>
-            <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-white/70 sm:text-[17px]">{service.description}</p>
-            <ul className="mt-6 grid gap-2.5">
+            <p className="mt-3 max-w-[34rem] text-base leading-relaxed text-white/70 sm:text-[17px]">{service.description}</p>
+            <ul className="mt-4 grid gap-2 sm:mt-6 sm:gap-2.5">
               {service.points.slice(0, CARD_POINTS).map((point) => (
-                <li key={point} className="flex items-start gap-3 text-[15px] leading-snug text-white/85">
+                <li key={point} className="flex items-start gap-3 max-sm:[&:nth-child(n+3)]:hidden text-[15px] leading-snug text-white/85">
                   <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-white/20 text-white">
                     <Check size={11} weight="bold" aria-hidden="true" />
                   </span>
@@ -90,13 +105,13 @@ function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
             <Link
               href={SERVICE_PATHS[service.id]}
               onClick={() => track("service_viewed", { service: service.id, location: "service_card" })}
-              className="group mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-accent bg-accent/10 px-5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent hover:text-ink-950"
+              className="group mt-5 inline-flex max-w-full sm:mt-7 min-h-11 w-fit items-center gap-2 rounded-full border border-accent bg-accent/10 px-5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent hover:text-ink-950"
             >
               {service.link}
               <ArrowRight size={15} weight="bold" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
-          <div className="relative lg:h-full">
+          <div className="relative min-w-0 lg:self-stretch">
             <ServiceDemo id={service.id} className="lg:h-full" />
           </div>
           {stacked && !isLast && (
@@ -112,12 +127,11 @@ function ServiceCard({ service, index, total, stacked }: ServiceCardProps) {
 export function Services() {
   const { t } = useLanguage();
   const reduceMotion = useReducedMotion();
-  const canStack = useMediaQuery(STACK_QUERY);
-  const stacked = canStack && !reduceMotion;
+  const stacked = !reduceMotion;
   const items = t.services.items;
 
   return (
-    <section id="servicios" aria-labelledby="services-title" className="relative px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
+    <section id="servicios" aria-labelledby="services-title" className="relative px-5 pt-12 pb-8 sm:px-8 sm:pt-24">
       <div className="mx-auto max-w-[1240px]">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="services-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.04] font-medium tracking-[-0.035em] text-white">
@@ -127,7 +141,7 @@ export function Services() {
         </div>
 
         <Goals />
-        <div className="mt-14 sm:mt-16">
+        <div className="mt-10 flow-root sm:mt-16">
           {items.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} total={items.length} stacked={stacked} />
           ))}

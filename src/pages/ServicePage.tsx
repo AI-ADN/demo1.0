@@ -1,3 +1,5 @@
+import { webOptions } from "../i18n/webOptions";
+import { estimates, firstTests } from "../i18n/projectGuide";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, CaretRight, Check, Plus } from "@phosphor-icons/react";
@@ -41,6 +43,7 @@ export function ServicePage({ id }: { id: ServiceId }) {
   const { lang, t } = useLanguage();
   const page = servicePages[lang][id];
   const labels = servicePageLabels[lang];
+  const options = id === "web" ? webOptions[lang] : null;
   const service = t.services.items.find((item) => item.id === id)!;
   const related = SERVICE_ORDER.filter((other) => other !== id).map((other) => t.services.items.find((item) => item.id === other)!);
   const Icon = SERVICE_ICONS[id];
@@ -102,10 +105,10 @@ export function ServicePage({ id }: { id: ServiceId }) {
                   <ArrowUpRight size={16} weight="bold" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
-                  href="#alcance"
+                  href={options ? "#tipos-web" : "#alcance"}
                   className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-6 text-[15px] text-white transition-colors hover:border-white/60 hover:bg-white/10"
                 >
-                  {labels.secondaryCta}
+                  {options?.compare ?? labels.secondaryCta}
                 </a>
               </div>
             </motion.div>
@@ -131,6 +134,37 @@ export function ServicePage({ id }: { id: ServiceId }) {
           </ul>
         </div>
       </Section>
+
+      {options && (
+        <Section id="tipos-web" labelledBy="web-options-title" className="py-8 sm:py-12">
+          <SectionTitle id="web-options-title">{options.title}</SectionTitle>
+          <p className="mt-3 text-lg text-white/70">{options.example}</p>
+          <ol className="mt-8 divide-y divide-white/15 border-y border-white/15">
+            {options.items.map((item, index) => (
+              <li key={item.name} className="grid gap-3 py-6 md:grid-cols-[2fr_3fr] md:gap-8 md:py-7">
+                <h3 className="flex items-baseline gap-4 text-[clamp(1.25rem,2vw,1.65rem)] leading-tight font-medium tracking-tight text-white">
+                  <span className="text-sm font-semibold tracking-normal text-accent tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.name}
+                </h3>
+                <div className="max-w-2xl">
+                  <p className="text-lg leading-snug font-medium text-white">{item.purpose}</p>
+                  <p className="mt-2 leading-relaxed text-white/70">{item.example}</p>
+                  {index === options.items.length - 1 && (
+                    <Link href={SERVICE_PATHS.software} className="mt-2 inline-flex min-h-11 items-center gap-2 text-accent hover:underline">
+                      {options.softwareLink}<ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a href="#alcance" className="mt-6 inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 font-medium hover:bg-white/10">
+            {labels.secondaryCta}
+          </a>
+        </Section>
+      )}
 
       <Section id="alcance" labelledBy="scope-title" className="py-12 sm:py-14">
         <SectionTitle id="scope-title">{labels.scopeTitle}</SectionTitle>
@@ -165,6 +199,16 @@ export function ServicePage({ id }: { id: ServiceId }) {
           </div>
         </div>
         <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/65">{page.scope.note}</p>
+        <div className="mt-9 grid gap-6 border-t border-white/15 pt-7 md:grid-cols-2 md:gap-12">
+          <div>
+            <h3 className="text-lg font-medium text-accent">{lang === "es" ? "Una prueba para tu primera entrega" : "A test for your first release"}</h3>
+            <p className="mt-2 max-w-xl leading-relaxed text-white/80">{firstTests[lang][id]}</p>
+          </div>
+          <div>
+            <h3 className="text-lg font-medium">{lang === "es" ? "¿Qué determina el costo y el plazo?" : "What affects cost and timing?"}</h3>
+            <p className="mt-2 max-w-xl leading-relaxed text-white/80">{estimates[lang][id]}</p>
+          </div>
+        </div>
       </Section>
 
       <Section labelledBy="feature-title" className="py-12 sm:py-14">

@@ -1,5 +1,16 @@
 # STATE.md
 
+## 2026-12-18 (web service options)
+
+- Added a bilingual four-option comparison on the web service page at #tipos-web. The dental clinic is an illustrative example. Existing #alcance links remain valid.
+
+
+## 2026-12-18 (local commercial and responsive update)
+
+- Service cards pin after their content is readable at any viewport size, except with reduced motion. Mobile navigation links to services, studio, process and FAQ.
+- ES/EN home now covers four differentiators, training and scoped support. Each service explains a possible acceptance test and estimate factors. No fixed rates or deadlines.
+- Brand work is proposal only. The public concept note is omitted, the internal placeholder flag remains. Confirm commercial terms and identity before launch. No contact, portfolio or deployment changes.
+
 ## 2026-12-15 (bilingual service and search update)
 
 - Added a goal selector, fifth service, animated project timeline and booking examples and home FAQ.

@@ -19,9 +19,9 @@ export const softwareEs: ServicePageContent = {
     after: { title: "Con inventario compartido", items: ["El cobro confirmado descuenta una bolsa.", "Todas las sucursales ven el saldo actualizado.", "Al bajar de cinco bolsas, compras recibe un aviso y decide cuánto pedir."] },
   },
   examples: [
-    { title: "Panel de ventas", text: "Filtra por sucursal y consulta los pedidos pendientes de entrega." },
-    { title: "Portal de clientes", text: "Permite consultar el avance de un pedido y descargar documentos." },
-    { title: "Seguimiento comercial", text: "Asigna cada cotización a una persona y programa el siguiente contacto." },
+    { title: "Taller de reparación", text: "Al recibir un equipo, abres una orden con fotos y presupuesto. El cliente aprueba la reparación y consulta cuándo puede recogerlo." },
+    { title: "Tienda con dos sucursales", text: "Antes de comprar más mercancía, revisas qué unidades están disponibles en la otra sucursal y registras el traspaso." },
+    { title: "Distribuidora con ventas a crédito", text: "Cada abono actualiza el saldo de la factura. Al cerrar el día, ves a quién cobrar, cuánto debe y cuándo vence el pago." },
   ],
   process: [
     { title: "Observamos", text: "Recorremos un pedido real contigo, incluidas cancelaciones y devoluciones." },
@@ -57,9 +57,9 @@ export const softwareEn: ServicePageContent = {
     after: { title: "Shared inventory", items: ["Payment confirmation deducts a bag.", "Each location sees the new balance.", "Below five bags, purchasing gets an alert and decides how much to order."] },
   },
   examples: [
-    { title: "Sales dashboard", text: "Filter by location and review orders awaiting delivery." },
-    { title: "Customer portal", text: "Let buyers track orders and download documents." },
-    { title: "Sales pipeline", text: "Assign quotes to team members and schedule follow-ups." },
+    { title: "Repair shop", text: "Open a work order with photos and a quote. Customers approve the repair and check when their device is ready for pickup." },
+    { title: "Two-location store", text: "Check available units at the other store and record a transfer before placing a new supplier order." },
+    { title: "Wholesale distributor", text: "Each payment updates the invoice balance. At closing time, see who owes what and when payment is due." },
   ],
   process: [
     { title: "Observe", text: "We follow a real order with you, including cancellations and returns." },

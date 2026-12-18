@@ -65,7 +65,6 @@ export function Footer() {
       <div className="mx-auto mt-12 flex max-w-[1400px] flex-col gap-2 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {year} {business.name}. {t.footer.rights}
-          {business.isPlaceholderBrand && <span className="block sm:ml-2 sm:inline">{t.footer.placeholderNote}</span>}
         </p>
         <LanguageToggle />
       </div>

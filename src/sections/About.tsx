@@ -1,3 +1,4 @@
+import { reasons } from "../i18n/projectGuide";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Info } from "@phosphor-icons/react";
@@ -19,7 +20,7 @@ function LitStatement({ text }: { text: string }) {
   const words = text.split(" ");
 
   const className =
-    "mx-auto max-w-4xl text-center text-[clamp(1.6rem,3.8vw,3rem)] leading-[1.15] font-medium tracking-[-0.03em] text-white";
+    "mx-auto max-w-4xl text-center text-[clamp(1.45rem,3vw,2.5rem)] leading-[1.15] font-medium tracking-[-0.03em] text-white";
 
   if (reduceMotion) return <p className={className}>{text}</p>;
 
@@ -38,22 +39,37 @@ function LitStatement({ text }: { text: string }) {
 }
 
 export function About() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const why = reasons[lang];
   const copy = t.about;
 
   return (
-    <section id="nosotros" aria-labelledby="about-title" className="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
+    <section id="nosotros" aria-labelledby="studio-title" className="relative overflow-clip px-5 py-12 sm:px-8 sm:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-[60%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_35%_60%_at_50%_12%,rgb(255_255_255/0.07),transparent_75%)] [mask-image:linear-gradient(to_bottom,transparent,black_25%)]"
       />
       <div className="relative mx-auto max-w-[1240px]">
-        <p className="text-center text-[12px] tracking-[0.28em] text-white/60 uppercase">{copy.eyebrow}</p>
+        <h2 id="studio-title" className="text-center text-[12px] tracking-[0.28em] text-white/60 uppercase">{copy.eyebrow}</h2>
         <div className="mt-6">
           <LitStatement text={copy.statement} />
         </div>
 
-        <div className="mt-24 grid gap-10 sm:mt-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:gap-16">
+        <section aria-labelledby="why-title" className="mt-14 grid gap-8 border-t border-white/15 py-12 sm:mt-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:gap-16">
+          <h2 id="why-title" className="text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.03em]">
+            {why.title}
+          </h2>
+          <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+            {why.items.map(([title, detail]) => (
+              <li key={title}>
+                <h3 className="text-lg font-medium text-accent">{title}</h3>
+                <p className="mt-2 leading-relaxed text-white/75">{detail}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div id="proceso" className="grid gap-8 border-t border-white/15 pt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="about-title" className="text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.03em] text-white">
               <BlurText text={copy.title} />
@@ -71,9 +87,9 @@ export function About() {
                 key={step.title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: EASE }}
-                className="relative border-t border-white/12 pt-5 pb-8"
+                className="relative border-t border-white/12 pt-4 pb-5"
               >
                 <span className="text-[13px] font-medium tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-lg leading-snug font-medium text-pretty text-white">{step.title}</h3>

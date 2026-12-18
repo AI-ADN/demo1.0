@@ -279,7 +279,8 @@ export function HeroEcosystem({ onConnectedChange, parallaxX, parallaxY }: HeroE
     };
 
     const tick = (now: number) => {
-      elapsed += Math.min((now - last) / 1000, 0.05);
+      // The first frame timestamp can predate performance.now() on startup or resume.
+      elapsed += Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
       render();
       raf = requestAnimationFrame(tick);

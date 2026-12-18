@@ -141,7 +141,6 @@ export interface Content {
     tagline: string;
     servicesTitle: string;
     siteTitle: string;
-    placeholderNote: string;
     rights: string;
   };
 }
@@ -157,12 +156,12 @@ const servicesEs: ServiceContent[] = [
     role: "Presencia",
     headline: "Convierte visitas en ventas.",
     description:
-      "Creamos landing pages y sitios web que explican lo que haces, reflejan tu marca y facilitan que tus visitantes den el siguiente paso.",
+      "Mostramos tus servicios, resolvemos las dudas más frecuentes y facilitamos que te pidan una cotización desde el celular.",
     points: [
       "Catálogos y cotizaciones.",
       "Diseño a la medida y experiencia de usuario.",
       "Desarrollo adaptable a diferentes dispositivos.",
-      "Bases técnicas para SEO y medición.",
+      "Preparación para buscadores y análisis de visitas.",
       "Preparación para futuras integraciones.",
     ],
     link: "Conoce el servicio de diseño web",
@@ -172,11 +171,11 @@ const servicesEs: ServiceContent[] = [
     name: "Integraciones y automatización",
     short: "Automatización",
     role: "Operación",
-    headline: "Menos tareas manuales. Más tiempo para tí.",
+    headline: "Menos tareas manuales. Más tiempo para ti.",
     description:
-      "Conectamos tus herramientas y diseñamos flujos para organizar solicitudes, actualizar información y dar seguimiento a tus procesos.",
+      "Cuando llega una solicitud, tus herramientas pueden registrar al cliente, avisar al equipo y programar el seguimiento.",
     points: [
-      "Formularios conectados con CRM y bases de datos.",
+      "Registro de clientes desde tus formularios.",
       "Reservas, calendarios y confirmaciones.",
       "Notificaciones y asignación de tareas.",
       "Sincronización de información entre herramientas.",
@@ -191,7 +190,7 @@ const servicesEs: ServiceContent[] = [
     role: "Ventas",
     headline: "Vende en línea y gestiona cada pedido.",
     description:
-      "Diseñamos, implementamos y mejoramos tiendas en Shopify que combinan la identidad de tu marca con una experiencia de compra clara y una administración práctica.",
+      "Creamos o mejoramos tu tienda en Shopify. Tus clientes pueden elegir, pagar y recibir confirmación mientras tú controlas pedidos y existencias.",
     points: [
       "Estructura de catálogo, colecciones y navegación.",
       "Diseño y personalización de la tienda.",
@@ -207,7 +206,7 @@ const servicesEs: ServiceContent[] = [
     short: "Inteligencia artificial",
     role: "Atención",
     headline: "Responde preguntas y agenda citas con IA.",
-    description: "Asistentes con IA que responden preguntas frecuentes, califican prospectos y agendan citas por ti.",
+    description: "Un asistente puede resolver dudas sobre tus servicios, consultar horarios y pasar la conversación a tu equipo cuando haga falta.",
     points: [
       "Asistentes de atención y preguntas frecuentes.",
       "Recomendaciones de productos o servicios.",
@@ -219,11 +218,11 @@ const servicesEs: ServiceContent[] = [
   {
     id: "software", name: "Software a medida", short: "Software", role: "Gestión",
     headline: "Software que se adapta a tu forma de trabajar.",
-    description: "Creamos software a la medida de tu negocio. Partimos de cómo trabaja tu equipo y diseñamos cada función para resolver una necesidad concreta.",
+    description: "Si para saber qué falta por entregar tienes que abrir tres archivos, podemos reunir pedidos, pagos y existencias en un solo sistema.",
     points: [
-      "Aplicaciones internas para gestionar tu operación.",
-      "Portales donde tus clientes consultan pedidos y documentos.",
-      "Paneles con los indicadores que usa tu equipo.",
+      "Órdenes de trabajo para un taller.",
+      "Control de inventario por sucursal.",
+      "Reportes de ventas y saldos pendientes.",
       "Integraciones con las herramientas que ya utilizas.",
     ],
     link: "Explora el software a medida",
@@ -238,12 +237,12 @@ const servicesEn: ServiceContent[] = [
     role: "Presence",
     headline: "Turn visits into sales.",
     description:
-      "We build landing pages and websites that explain what you do, reflect your brand and make it easy for visitors to take the next step.",
+      "We show what you offer, answer common questions and make it easy for visitors to request a quote from their phone.",
     points: [
       "Catalogs and quotes.",
       "Custom design and user experience.",
       "Responsive development for every device.",
-      "Technical foundations for SEO and analytics.",
+      "Search engine and visitor analytics setup.",
       "Ready for future integrations.",
     ],
     link: "Explore web design & development",
@@ -255,9 +254,9 @@ const servicesEn: ServiceContent[] = [
     role: "Operations",
     headline: "Less manual work. More time for you.",
     description:
-      "We connect your tools and design workflows that organize requests, keep information up to date and follow through on your processes.",
+      "When a request comes in, your tools can record customer details, alert your team and schedule a follow-up.",
     points: [
-      "Forms connected to your CRM and databases.",
+      "Customer records created from form entries.",
       "Bookings, calendars and confirmations.",
       "Notifications and task assignment.",
       "Data sync between tools.",
@@ -272,7 +271,7 @@ const servicesEn: ServiceContent[] = [
     role: "Sales",
     headline: "Sell online and manage every order.",
     description:
-      "We design, build and improve Shopify stores that pair your brand identity with a clear shopping experience and practical day-to-day management.",
+      "We build or improve your Shopify store. Customers can choose, pay and receive confirmation while you manage orders and stock.",
     points: [
       "Catalog, collections and navigation structure.",
       "Store design and customization.",
@@ -288,7 +287,7 @@ const servicesEn: ServiceContent[] = [
     short: "Artificial intelligence",
     role: "Support",
     headline: "Answer questions and book appointments with AI.",
-    description: "AI assistants that answer common questions, qualify leads and book appointments for you.",
+    description: "An assistant can answer service questions, check availability and hand the conversation to your team when needed.",
     points: [
       "Support and FAQ assistants.",
       "Product or service recommendations.",
@@ -300,11 +299,11 @@ const servicesEn: ServiceContent[] = [
   {
     id: "software", name: "Custom software", short: "Software", role: "Management",
     headline: "Software that fits the way you work.",
-    description: "We build custom software around your business. We start with your team’s daily routine and design each feature to solve a specific problem.",
+    description: "If you open three spreadsheets to check what’s due for delivery, we can bring orders, payments and stock into one system.",
     points: [
-      "Internal apps for daily operations.",
-      "Customer portals for orders and documents.",
-      "Dashboards with the metrics your team uses.",
+      "Work orders for a repair shop.",
+      "Stock levels by location.",
+      "Sales reports and outstanding balances.",
       "Integrations with the tools you already use.",
     ],
     link: "Explore custom software",
@@ -432,20 +431,20 @@ export const content: Record<Language, Content> = {
     about: {
       eyebrow: "Nosotros",
       statement:
-        "Convertimos ideas en experiencias digitales que atraen clientes, responden por ti y conectan tus herramientas.",
+        "Somos un estudio de diseño y desarrollo de software. Ayudamos a negocios que venden por internet o que todavía coordinan pedidos, citas y entregas por mensajes.",
       title: "Cómo trabajamos",
       intro:
-        "De la primera conversación a las siguientes mejoras, cada etapa prepara la siguiente para que tu sitio, tu tienda y tus procesos funcionen como un conjunto.",
+        "Empieza con un ejemplo de tu día a día. Muéstranos cómo entra un pedido y dónde se detiene. Juntos decidimos qué conviene resolver primero.",
       steps: [
         { title: "Entendemos tu negocio", text: "Conversamos sobre tus objetivos, tus clientes y las tareas que hoy te quitan tiempo." },
-        { title: "Definimos la solución y su alcance", text: "Proponemos qué construir primero, qué puede esperar y cómo se conectan las piezas." },
+        { title: "Definimos la solución y su alcance", text: "Revisamos contigo la primera entrega, su costo estimado, las fechas y qué queda fuera." },
         { title: "Diseñamos la experiencia", text: "Estructura, contenido y diseño visual, revisados contigo antes de desarrollar." },
         { title: "Desarrollamos y conectamos", text: "Construimos el sitio, la tienda o los flujos y los integramos con tus herramientas." },
         { title: "Lanzamos y te capacitamos", text: "Probamos, publicamos y te enseñamos a administrar lo que necesitas." },
-        { title: "Medimos y evolucionamos", text: "Revisamos cómo se usa y priorizamos las siguientes mejoras." },
+        { title: "Acordamos el seguimiento", text: "Identificamos dudas de uso y definimos qué ajustes conviene hacer después del lanzamiento." },
       ],
       supportNote:
-        "El acompañamiento posterior, el mantenimiento y las mejoras se definen según el proyecto o el plan contratado.",
+        "Antes de lanzar, acordamos cómo pedir ayuda, durante cuánto tiempo y qué cubre el soporte. El mantenimiento y las nuevas funciones se cotizan según el alcance.",
     },
     contact: {
       title: "Hablemos de tu proyecto",
@@ -479,10 +478,9 @@ export const content: Record<Language, Content> = {
       },
     },
     footer: {
-      tagline: "Tu visión. Una experiencia extraordinaria.",
+      tagline: "Diseño web, tiendas y software para simplificar tu operación.",
       servicesTitle: "Servicios",
       siteTitle: "Sitio",
-      placeholderNote: "Nombre de marca provisional · Concepto",
       rights: "Todos los derechos reservados.",
     },
   },
@@ -606,19 +604,19 @@ export const content: Record<Language, Content> = {
     about: {
       eyebrow: "About",
       statement:
-        "We turn ideas into digital experiences that attract customers, answer for you and connect your tools.",
+        "We’re a design and software studio for businesses that sell online or still coordinate orders, appointments and deliveries through messages.",
       title: "How we work",
       intro:
-        "From the first conversation to the next round of improvements, each stage sets up the next so your website, store and processes work as a whole.",
+        "Walk us through an everyday task. Show us how an order comes in and where it gets stuck. Together we decide what to fix first.",
       steps: [
         { title: "We get to know your business", text: "We talk about your goals, your customers and the tasks that eat up your time today." },
-        { title: "We define the solution and its scope", text: "We propose what to build first, what can wait and how the pieces connect." },
+        { title: "We define the solution and its scope", text: "We review the first release, estimated cost, milestones and exclusions with you." },
         { title: "We design the experience", text: "Structure, content and visual design, reviewed with you before development." },
         { title: "We build and connect", text: "We build the website, store or workflows and integrate them with your tools." },
         { title: "We launch and train you", text: "We test, publish and show you how to manage what you need." },
-        { title: "We measure and evolve", text: "We review how it's used and prioritize the next improvements." },
+        { title: "Plan follow-up", text: "We identify questions and prioritize changes based on how your team uses the release." },
       ],
-      supportNote: "Ongoing support, maintenance and improvements are defined by each project or the plan you choose.",
+      supportNote: "Before launch, we agree on how to get help, how long support lasts and what it covers. Maintenance and new features are priced according to scope.",
     },
     contact: {
       title: "Let's talk about your project",
@@ -652,10 +650,9 @@ export const content: Record<Language, Content> = {
       },
     },
     footer: {
-      tagline: "Your vision. An extraordinary experience.",
+      tagline: "Websites, stores and software that simplify daily operations.",
       servicesTitle: "Services",
       siteTitle: "Site",
-      placeholderNote: "Placeholder brand name · Concept",
       rights: "All rights reserved.",
     },
   },
